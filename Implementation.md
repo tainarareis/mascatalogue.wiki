@@ -2,7 +2,7 @@
 
 * [Context](#context)
 * [Environment configuration](#environment-configuration)
-* [Class _BookSellerAgent_](#class-bookSellerAgent)
+* [Class _BookSellerAgent_](#class-bookselleragent)
 
 ## Context
 
