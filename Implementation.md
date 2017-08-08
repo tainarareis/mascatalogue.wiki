@@ -1,19 +1,17 @@
 ## Context
 
-O exemplo a seguir baseia-se na venda e compra de livros entre agentes vendedores (instâncias da classe BookSellerAgent) e agentes compradores (instâncias da classe BookBuyerAgent). Sob a perspectiva do agente comprador, este recebe o título do livro a ser comprado como um argumento em linha de comando e solicita periodicamente a todos os agentes vendedores que ofereçam uma oferta. Assim que uma oferta é recebida, o agente comprador aceita e emite uma ordem de compra. Se mais de um agente vendedor oferecer uma oferta, o comprador compara os preços e realiza a compra do livro mais barato. Tendo comprado o livro, o agente do
-comprador termina.
+O exemplo a seguir baseia-se na venda e compra de livros entre agentes vendedores (instâncias da classe _BookSellerAgent_) e agentes compradores (instâncias da classe _BookBuyerAgent_). Sob a perspectiva do agente comprador, este recebe o título do livro a ser comprado como um argumento em linha de comando e solicita periodicamente a todos os agentes vendedores que ofereçam uma oferta. Assim que uma oferta é recebida, o agente comprador aceita e emite uma ordem de compra. Se mais de um agente vendedor oferecer uma oferta, o comprador compara os preços e realiza a compra do livro mais barato. Tendo comprado o livro, o agente do comprador termina.
 
-Sob a perspectiva do agente vendedor, este possui uma interface, através da classe BookSellerGui, na qual o usuário pode inserir novos títulos e seus respectivos preços. Ao receber solicitações para fornecer uma proposta para um livro, eles verificam se possui o título solicitado, podendo responder com o preço caso o possua, ou recusando-se a fazer uma proposta caso não o possua. Em caso de enviar uma proposta com o preço e de receber uma ordem de compra, o livro é vendido e removido do catálogo.
+Sob a perspectiva do agente vendedor, este possui uma interface, através da classe _BookSellerGui_, na qual o usuário pode inserir novos títulos e seus respectivos preços. Ao receber solicitações para fornecer uma proposta para um livro, eles verificam se possui o título solicitado, podendo responder com o preço caso o possua, ou recusando-se a fazer uma proposta caso não o possua. Em caso de enviar uma proposta com o preço e de receber uma ordem de compra, o livro é vendido e removido do catálogo.
 
 ## Environment configuration
 
 O exemplo foi rodado em sistema operacional Ubuntu 16.04, utilizando a IDE
 Eclipse Neon versão 4.6.3. Os seguintes passos devem ser seguidos para rodar este exemplo:
 
-1. Realizar o download do arquivo jadeAll.zip em http://jade.tilab.com/download/jade/ e descompactá-lo, bem como descompactar as pastas que encontram-se dentro do
-mesmo;
+1. Realizar o download do arquivo _jadeAll.zip_ em http://jade.tilab.com/download/jade/ e descompactá-lo, bem como descompactar as pastas que encontram-se dentro do mesmo;
 
-2. Editar o arquivo .bashrc. Para isso, executar o comando nano .bashrc e adicionar as
+2. Editar o arquivo _.bashrc_. Para isso, executar o comando _nano .bashrc_ e adicionar as
 linhas abaixo ao final do arquivo. Substituir /caminho/para-o/jade com a localização da pasta jade no computador. Por fim, salvar a edição.
 
 ```shell
@@ -32,7 +30,7 @@ alias cJade='
 javac -cp $JADE_CP'
 ```
 
-3. Importar o código bookTrading, presente na pasta jade/jade-examples/src/examples/bookTrading,
+3. Importar o código bookTrading, presente na pasta _jade/jade-examples/src/examples/bookTrading_,
 para o Eclipse.
 
 4. Selecionar Java Build Path > Libraries > Add External JARs.
@@ -50,8 +48,8 @@ para o Eclipse.
     * Project: BookAgents
     * Main class: jade.Boot
 
-8. Na aba Arguments inserir, em Program Arguments, o seguinte texto: -nomtp -gui bo-
-okSeller1:sell.BookSellerAgent; bookSeller2:sell.BookSellerAgent; bookBuyer1:sell.BookBuyerAgent(”O
-colecionador”);
-
+8. Na aba Arguments inserir, em Program Arguments, o seguinte texto: 
+```shell
+-nomtp -gui bookSeller1:sell.BookSellerAgent; bookSeller2:sell.BookSellerAgent; bookBuyer1:sell.BookBuyerAgent(”O colecionador”);
+```
 9. Selecionar Aplly > Run.
