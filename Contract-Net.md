@@ -26,11 +26,15 @@ Após avaliar todas as propostas, o Initiator realiza sua escolha e informa quai
 
 O Initiator pode decidir cancelar o protocolo, enviando uma mensagem Cancel antes da ação ter sido realizada e a última mensagem ter sido recebida. O FIPA-Contract-Net é implementado por dois comportamentos: ContractNetInitiator1 e ContractNetResponder2. O primeiro, atua sob o ponto de vista do Initiator e cuida do tempo limite de espera das propostas; além de prover os métodos callback para cada estado do protocolo. O comportamento ContractNetResponder atua sob o ponto de vista do Responder, e é responsável principalmente por avaliar a ação solicitada, enviar propostas ou recusar o envio de propostas.
 
-## Modelagem
+## Model
 Este padrão pode ser representado pela Figura 13.
 
-## Implementação: 
+## Implementation 
 
 A fim de demonstrar o padrão FIPA-Contract-Net , é descrito o exemplo Book Trading fornecido pela plataforma JADE. Todos os detalhes da implementação, configuração de ambiente e passos para execução são descritos no Apêndice B.1.
 
-## External resources 
+## References
+
+BELLIFEMINE, F. L.; CAIRE, G.; GREENWOOD, D. Developing multi-agent systems with JADE. [S.l.]: John Wiley & Sons, 2007. v. 7. 
+
+BELLIFEMINE, F. et al. Jade programmer’s guide. Jade version, v. 3, 2002. Disponível em: <http://jade.tilab.com/doc/programmersguide.pdf>.
