@@ -61,3 +61,26 @@ para o Eclipse.
 9. Selecionar Aplly > Run.
 
 ## Class _BookSellerAgent_
+
+Para criar um agente JADE, define-se, basicamente, uma subclasse da classe jade.core.Agent2 que implementa-se o método setup() e os comportamentos do agente.
+Por meio da classe jade.core.Agent, os agentes podem realizar operações básicas da plataforma como registro, configuração, e troca de mensagens. Através do método setup(), um agente registra seus serviços nas páginas amarelas e adiciona seus comportamentos.
+
+Inicialmente, cria-se um catálogo de livros e a interface gráfica para o registro dos
+mesmos através da classe BookSellerGui.
+
+```java
+37 public class BookSellerAgent extends Agent {
+38 // The catalogue of books for sale (maps the title of a book to its price)
+39 private Hashtable catalogue;
+40 // The GUI by means of which the user can add books in the catalogue
+41 private BookSellerGui myGui;
+42
+43 // Put agent initializations here
+44 protected void setup() {
+45 // Create the catalogue
+46 catalogue = new Hashtable();
+47
+48 // Create and show the GUI
+49 myGui = new BookSellerGui(this);
+50 myGui.showGui();
+```
