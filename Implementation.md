@@ -2,6 +2,7 @@
 
 * [Context](#context)
 * [Environment configuration](#environment-configuration)
+* [Class _BookSellerAgent_](#class-bookSellerAgent)
 
 ## Context
 
@@ -58,3 +59,5 @@ para o Eclipse.
 -nomtp -gui bookSeller1:sell.BookSellerAgent; bookSeller2:sell.BookSellerAgent; bookBuyer1:sell.BookBuyerAgent(”O colecionador”);
 ```
 9. Selecionar Aplly > Run.
+
+## Class _BookSellerAgent_
