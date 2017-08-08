@@ -10,7 +10,7 @@
 ### Market
 
 * [Contract-Net](Contract-Net)
-i. [Implementation](Implementation)
+    * [Implementation](Implementation)
 
 # Suport
 
