@@ -1,3 +1,7 @@
+## Index 
+
+* [Context](#Context)
+
 ## Context
 
 O exemplo a seguir baseia-se na venda e compra de livros entre agentes vendedores (instâncias da classe _BookSellerAgent_) e agentes compradores (instâncias da classe _BookBuyerAgent_). Sob a perspectiva do agente comprador, este recebe o título do livro a ser comprado como um argumento em linha de comando e solicita periodicamente a todos os agentes vendedores que ofereçam uma oferta. Assim que uma oferta é recebida, o agente comprador aceita e emite uma ordem de compra. Se mais de um agente vendedor oferecer uma oferta, o comprador compara os preços e realiza a compra do livro mais barato. Tendo comprado o livro, o agente do comprador termina.
