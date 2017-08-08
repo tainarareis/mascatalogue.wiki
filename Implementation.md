@@ -150,89 +150,73 @@ várias operações de limpeza.
 86 }
 ```
 
-A classe OfferRequestsServer implementa um dos comportamentos da classe Bo-
-okSellerAgent. Ao extender a classe jade.core.behaviours.CyclicBehaviour5
-, o método ac-
-tion() repete-se à medida que o setup() invoque-o. Através deste comportamento, o agente
-vendedor pode atender aos pedidos de oferta recebidos de agentes compradores.
-Uma instância da classe jade.lang.acl.MessageTemplate6 possibilita que as mensa-
-gens recebidas pelo agente vendedor sejam filtradas. Esta classe especifica templates para
-serem usados ao chamar o método receive(). Quando um modelo é especificado, o método
-receive() retorna a primeira correspondência da mensagem, se houver, e ignora todas as
-mensagens não correspondentes.
-Cabe ressaltar que toda mensagem corresponde a instâncias da classe ACLMes-
-sage7
-. Esta classe implementa o padrão FIPA-ACL e, assim, disponibiliza um conjunto
-de atributos que estão de acordo com as especificações FIPA.
-Neste caso, espera-se receber a performativa CFP (Call For Proposal) onde o
-agentes compradores solicitam propostas aos agentes vendedores especificando o nome do
-livro que desejam comprar. Se o livro solicitado estiver disponível no catálogo local, o
-agente vendedor responde com uma mensagem PROPOSE especificando o preço. Caso
-contrário, uma mensagem REFUSE é enviada
+A classe OfferRequestsServer implementa um dos comportamentos da classe BookSellerAgent. Ao extender a classe jade.core.behaviours.CyclicBehaviour, o método action() repete-se à medida que o setup() invoque-o. Através deste comportamento, o agente vendedor pode atender aos pedidos de oferta recebidos de agentes compradores.
+Uma instância da classe jade.lang.acl.MessageTemplate6 possibilita que as mensagens recebidas pelo agente vendedor sejam filtradas. Esta classe especifica templates para serem usados ao chamar o método receive(). Quando um modelo é especificado, o método receive() retorna a primeira correspondência da mensagem, se houver, e ignora todas as mensagens não correspondentes.
 
-108 private class OfferRequestsServer extends CyclicBehaviour {
-109 public void action() {
-110 MessageTemplate mt = MessageTemplate.MatchPerformative(ACLMessage.CFP);
-111 ACLMessage msg = myAgent.receive(mt);
-112 if (msg != null) {
-113 // CFP Message received. Process it
-114 String title = msg.getContent();
-115 ACLMessage reply = msg.createReply();
+Cabe ressaltar que toda mensagem corresponde a instâncias da classe ACLMessage. Esta classe implementa o padrão FIPA-ACL e, assim, disponibiliza um conjunto de atributos que estão de acordo com as especificações FIPA.
+Neste caso, espera-se receber a performativa CFP (Call For Proposal) onde o agentes compradores solicitam propostas aos agentes vendedores especificando o nome do livro que desejam comprar. Se o livro solicitado estiver disponível no catálogo local, o agente vendedor responde com uma mensagem PROPOSE especificando o preço. 
+Caso contrário, uma mensagem REFUSE é enviada.
+
+```java
+108     private class OfferRequestsServer extends CyclicBehaviour {
+109         public void action() {
+110             MessageTemplate mt = MessageTemplate.MatchPerformative(ACLMessage.CFP);
+111             ACLMessage msg = myAgent.receive(mt);
+112             if (msg != null) {
+113                 // CFP Message received. Process it
+114                 String title = msg.getContent();
+115                 ACLMessage reply = msg.createReply();
 116
-117 Integer price = (Integer) catalogue.get(title);
-118 if (price != null) {
-119 // The requested book is available for sale. Reply with the price
-120 reply.setPerformative(ACLMessage.PROPOSE);
-121 reply.setContent(String.valueOf(price.intValue()));
-122 }
-123 else {
-124 // The requested book is NOT available for sale.
-125 reply.setPerformative(ACLMessage.REFUSE);
-126 reply.setContent("not-available");
-127 }
-128 myAgent.send(reply);
-129 }
-130 else {
-131 block();
-132 }
-133 }
-134 } // End of inner class OfferRequestsServer
+117                 Integer price = (Integer) catalogue.get(title);
+118                 if (price != null) {
+119                     // The requested book is available for sale. Reply with the price
+120                     reply.setPerformative(ACLMessage.PROPOSE);
+121                     reply.setContent(String.valueOf(price.intValue()));
+122                 }
+123                 else {
+124                     // The requested book is NOT available for sale.
+125                     reply.setPerformative(ACLMessage.REFUSE);
+126                     reply.setContent("not-available");
+127                 }
+128                 myAgent.send(reply);
+129             }
+130             else {
+131                 block();
+132             }
+133         }
+134     } // End of inner class OfferRequestsServer
+```
 
-De modo semelhante, a classe PurchaseOrdersServer também especifica um com-
-portamento do tipo CyclicBehaviour e aguarda o recebimento de uma performativa es-
-pecífica: ACCEPT_PROPOSAL. Esta é recebida quando o agente comprador aceita a
-proposta e a venda do livro pode, portanto, ser processada. O agente vendedor remove o
-livro comprado de seu catálogo e responde com uma mensagem INFORM para notificar
-o comprador de que a compra foi concluída.
-144 private class PurchaseOrdersServer extends CyclicBehaviour {
-145 public void action() {
-146 MessageTemplate mt =
-MessageTemplate.MatchPerformative(ACLMessage.ACCEPT_PROPOSAL);
-147 ACLMessage msg = myAgent.receive(mt);
-148 if (msg != null) {
-149 // ACCEPT_PROPOSAL Message received. Process it
-150 String title = msg.getContent();
-151 ACLMessage reply = msg.createReply();
+De modo semelhante, a classe PurchaseOrdersServer também especifica um comportamento do tipo CyclicBehaviour e aguarda o recebimento de uma performativa específica: ACCEPT_PROPOSAL. Esta é recebida quando o agente comprador aceita a proposta e a venda do livro pode, portanto, ser processada. O agente vendedor remove o livro comprado de seu catálogo e responde com uma mensagem INFORM para notificar o comprador de que a compra foi concluída.
+
+```java
+144     private class PurchaseOrdersServer extends CyclicBehaviour {
+145         public void action() {
+146             MessageTemplate mt = MessageTemplate.MatchPerformative(ACLMessage.ACCEPT_PROPOSAL);
+147             ACLMessage msg = myAgent.receive(mt);
+148             if (msg != null) {
+149                 // ACCEPT_PROPOSAL Message received. Process it
+150                 String title = msg.getContent();
+151                 ACLMessage reply = msg.createReply();
 152
-153 Integer price = (Integer) catalogue.remove(title);
-154 if (price != null) {
-155 reply.setPerformative(ACLMessage.INFORM);
-156 System.out.println(title+" sold to agent
-"+msg.getSender().getName());
-157 }
-158 else {
-159 // The requested book has been sold to another buyer in the
-meanwhile .
-160 reply.setPerformative(ACLMessage.FAILURE);
-161 reply.setContent("not-available");
-162 }
-163 myAgent.send(reply);
-164 }
-165 else {
-166 block();
-167 }
-168 }
-169 } // End of inner class OfferRequestsServer
+153                 Integer price = (Integer) catalogue.remove(title);
+154                 if (price != null) {
+155                     reply.setPerformative(ACLMessage.INFORM);
+156                     System.out.println(title+" sold to agent "+msg.getSender().getName());
+157                 }
+158                 else {
+159                     // The requested book has been sold to another buyer in the meanwhile.
+160                     reply.setPerformative(ACLMessage.FAILURE);
+161                     reply.setContent("not-available");
+162                 }
+163                 myAgent.send(reply);
+164             }
+165             else {
+166                 block();
+167             }
+168         }
+169     } // End of inner class OfferRequestsServer
 170 }
+```
 
 ## Class _BookBuyerAgent_
