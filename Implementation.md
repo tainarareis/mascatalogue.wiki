@@ -1,6 +1,7 @@
 ## Index 
 
 * [Context](#Context)
+* [Environment configuration](#Environment-configuration)
 
 ## Context
 
