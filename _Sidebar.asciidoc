@@ -10,7 +10,8 @@
 ### Market
 
 * [Contract-Net](Contract-Net)
-    * Implementation
+    *    Implementation
+
 # Suport
 
 * [Developer FAQ](Developer-FAQ)
