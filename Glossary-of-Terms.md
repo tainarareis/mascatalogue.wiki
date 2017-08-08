@@ -1,0 +1,1 @@
+https://github.com/CellularPrivacy/Android-IMSI-Catcher-Detector/wiki/glossary-of-terms#gsm-900
