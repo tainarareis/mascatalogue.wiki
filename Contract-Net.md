@@ -18,7 +18,7 @@ Alternativamente, os Participantes podem se recusar a propor. Uma vez passado o 
 
 ## Protocolos associados
 
-O FIPA-Contract-Net está associado a este padrão e pode ser representado pela Figura 12. O FIPA-Contract-Net permite que o Initiator envie um Call for Proposal (CFP) a um conjunto de Responders, avalie suas propostas e, por fim, realize sua escolha aceitando uma das propostas ou até mesmo rejeitando a todas (BELLIFEMINE et al., 2002).
+O FIPA-Contract-Net está associado a este padrão e pode ser representado pela Figura 1. O FIPA-Contract-Net permite que o Initiator envie um Call for Proposal (CFP) a um conjunto de Responders, avalie suas propostas e, por fim, realize sua escolha aceitando uma das propostas ou até mesmo rejeitando a todas (BELLIFEMINE et al., 2002).
 
 A mensagem CFP contém a ação a ser realizada e, se necessário, condições de execução. Os Responders podem responder com as seguintes mensagens: Propose - sua proposta composta por pré-condições, custo e tempo -, Refuse para recusa - ou Not-Understood em caso de falhas de comunicação.
 
@@ -26,9 +26,11 @@ Após avaliar todas as propostas, o Initiator realiza sua escolha e informa quai
 
 O Initiator pode decidir cancelar o protocolo, enviando uma mensagem Cancel antes da ação ter sido realizada e a última mensagem ter sido recebida. O FIPA-Contract-Net é implementado por dois comportamentos: ContractNetInitiator1 e ContractNetResponder2. O primeiro, atua sob o ponto de vista do Initiator e cuida do tempo limite de espera das propostas; além de prover os métodos callback para cada estado do protocolo. O comportamento ContractNetResponder atua sob o ponto de vista do Responder, e é responsável principalmente por avaliar a ação solicitada, enviar propostas ou recusar o envio de propostas.
 
+![a](http://i.imgur.com/TxXBDCC.png)
 ## Model
 Este padrão pode ser representado pela Figura 13.
 
+![aa](http://i.imgur.com/a1lgpSF.png)
 ## Implementation 
 
 A fim de demonstrar o padrão FIPA-Contract-Net , é descrito o exemplo Book Trading fornecido pela plataforma JADE. Todos os detalhes da implementação, configuração de ambiente e passos para execução são descritos no Apêndice B.1.
