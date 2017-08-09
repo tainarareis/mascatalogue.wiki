@@ -1,6 +1,4 @@
-Welcome to the multiagents wiki!
-
-Welcome to MASCatalogue! An open-source catalogue in ...
+elcome to MASCatalogue! An open-source catalogue in ...
 
 This wiki is a great source of documentation for developers working with MAS projects. 
 
